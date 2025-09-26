@@ -1,0 +1,78 @@
+<div class="checkout-container">
+  <h2>Checkout</h2>
+  <form [formGroup]="checkoutForm" (ngSubmit)="onSubmit()">
+
+    <div formGroupName="shipping">
+      <h3>Shipping Information</h3>
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input id="name" formControlName="name">
+        <div *ngIf="checkoutForm.get('shipping.name').invalid && checkoutForm.get('shipping.name').touched" class="error">
+          Name is required.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="address">Address</label>
+        <input id="address" formControlName="address">
+        <div *ngIf="checkoutForm.get('shipping.address').invalid && checkoutForm.get('shipping.address').touched" class="error">
+          Address is required.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="city">City</label>
+        <input id="city" formControlName="city">
+        <div *ngIf="checkoutForm.get('shipping.city').invalid && checkoutForm.get('shipping.city').touched" class="error">
+          City is required.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="state">State</label>
+        <input id="state" formControlName="state">
+        <div *ngIf="checkoutForm.get('shipping.state').invalid && checkoutForm.get('shipping.state').touched" class="error">
+          State is required.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="zip">ZIP Code</label>
+        <input id="zip" formControlName="zip">
+        <div *ngIf="checkoutForm.get('shipping.zip').invalid && checkoutForm.get('shipping.zip').touched" class="error">
+          ZIP Code is required.
+        </div>
+      </div>
+    </div>
+
+    <div formGroupName="payment">
+      <h3>Payment Information</h3>
+      <div class="form-group">
+        <label for="cardholderName">Cardholder Name</label>
+        <input id="cardholderName" formControlName="cardholderName">
+        <div *ngIf="checkoutForm.get('payment.cardholderName').invalid && checkoutForm.get('payment.cardholderName').touched" class="error">
+          Cardholder name is required.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cardNumber">Card Number</label>
+        <input id="cardNumber" formControlName="cardNumber">
+        <div *ngIf="checkoutForm.get('payment.cardNumber').invalid && checkoutForm.get('payment.cardNumber').touched" class="error">
+          A valid 16-digit card number is required.
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="expiryDate">Expiry Date (MM/YY)</label>
+        <input id="expiryDate" formControlName="expiryDate">
+        <div *ngIf="checkoutForm.get('payment.expiryDate').invalid && checkoutForm.get('payment.expiryDate').touched" class="error">
+          A valid expiry date is required (e.g., 01/25).
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="cvv">CVV</label>
+        <input id="cvv" formControlName="cvv">
+        <div *ngIf="checkoutForm.get('payment.cvv').invalid && checkoutForm.get('payment.cvv').touched" class="error">
+          A valid 3 or 4-digit CVV is required.
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="checkoutForm.invalid">Place Order</button>
+  </form>
+</div>

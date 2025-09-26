@@ -1,0 +1,14 @@
+<header>
+  <nav>
+    <a routerLink="/products" class="brand">E-Commerce</a>
+    <ul>
+      <li><a routerLink="/products">Products</a></li>
+      <li>
+        <a routerLink="/cart">
+          Cart <span class="cart-badge">{{ cartItemCount$ | async }}</span>
+        </a>
+      </li>
+      <li><a routerLink="/admin">Admin</a></li>
+    </ul>
+  </nav>
+</header>

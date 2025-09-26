@@ -1,0 +1,20 @@
+<div class="filters">
+  <input type="text" [(ngModel)]="searchTerm" (ngModelChange)="applyFilters()" placeholder="Search by name">
+  <input type="number" [(ngModel)]="minPrice" (ngModelChange)="applyFilters()" placeholder="Min price">
+  <input type="number" [(ngModel)]="maxPrice" (ngModelChange)="applyFilters()" placeholder="Max price">
+  <label>
+    <input type="checkbox" [(ngModel)]="inStock" (ngModelChange)="applyFilters()">
+    In Stock Only
+  </label>
+</div>
+
+<div class="product-grid">
+  <div *ngFor="let product of filteredProducts" class="product-card">
+    <a [routerLink]="['/product', product.id]">
+      <img [src]="product.image" alt="{{ product.name }}">
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.price | currency }}</p>
+    </a>
+    <button (click)="addToCart(product)">Add to Cart</button>
+  </div>
+</div>
